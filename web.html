@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>과학전람회 IT 융합 주제 가이드</title>
+    <style>
+        body { font-family: 'Pretendard', sans-serif; line-height: 1.6; color: #333; max-width: 900px; margin: 0 auto; padding: 20px; background-color: #f4f7f9; }
+        h1 { text-align: center; color: #2c3e50; border-bottom: 3px solid #3498db; padding-bottom: 10px; }
+        .card { background: white; border-radius: 8px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2 { color: #2980b9; font-size: 1.25rem; border-left: 5px solid #2980b9; padding-left: 10px; margin-top: 0; }
+        p { margin: 10px 0; color: #555; }
+        pre { background: #282c34; color: #abb2bf; padding: 15px; border-radius: 5px; overflow-x: auto; font-size: 0.9rem; }
+        .tag { display: inline-block; background: #e1f5fe; color: #01579b; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; margin-bottom: 10px; }
+        footer { text-align: center; margin-top: 40px; color: #888; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <h1>과학전람회 산업 및 에너지(SW-IT 융합) 주제 10선</h1>
+
+    <div class="card">
+        <span class="tag">신재생 에너지</span>
+        <h2>1. 딥러닝 기반 태양광 패널 오염도 감지 및 효율 예측</h2>
+        <p>영상 처리를 통해 패널의 먼지 상태를 파악하고 청소 시점을 제안하여 발전 효율을 극대화합니다.</p>
+<pre>
+def predict_efficiency(dust_density):
+    base_eff = 0.20  # 기본 효율 20%
+    loss = dust_density * 0.001
+    current_eff = max(0, (base_eff - loss) * 100)
+    return f"현재 예측 효율: {current_eff:.2f}%"
+
+print(predict_efficiency(45)) # 먼지 밀도 45일 때
+</pre>
+    </div>
+
+    <div class="card">
+        <span class="tag">스마트 팩토리</span>
+        <h2>2. 머신러닝 활용 공정 불량품 예지 보전 시스템</h2>
+        <p>진동 및 온도 센서 데이터를 실시간 분석하여 기계 고장 가능성을 사전에 경고합니다.</p>
+<pre>
+import random
+
+def check_machine_status():
+    vibration = random.uniform(1.0, 10.0)
+    status = "정상" if vibration < 7.5 else "위험 (점검 요망)"
+    return f"진동 수치: {vibration:.1f} / 상태: {status}"
+
+print(check_machine_status())
+</pre>
+    </div>
+
+    <div class="card">
+        <span class="tag">에너지 최적화</span>
+        <h2>3. 실내 조도 및 인체 감지 기반 스마트 전력 제어</h2>
+        <p>사람의 유무와 자연 채광을 계산하여 불필요한 전등 소비를 차단하는 알고리즘입니다.</p>
+<pre>
+def smart_lighting(is_human, lux):
+    if is_human and lux < 300:
+        return "조명 밝기 100% 가동"
+    elif is_human and lux >= 300:
+        return "조명 50% 절전 모드"
+    return "조명 차단 (Empty)"
+
+print(smart_lighting(True, 150))
+</pre>
+    </div>
+
+    <div class="card">
+        <span class="tag">교통/환경</span>
+        <h2>4. 강화학습 신호등 제어를 통한 공회전 연료 절감</h2>
+        <p>차량 대기 시간을 줄여 탄소 배출량과 연료 소비를 줄이는 최적의 신호 주기를 탐색합니다.</p>
+<pre>
+# 간이 대기 시간 계산 모델
+def idle_fuel_waste(cars_waiting, wait_time):
+    fuel_per_sec = 0.015 # ml/s
+    total_waste = cars_waiting * wait_time * fuel_per_sec
+    return f"낭비된 연료: {total_waste:.2f}ml"
+
+print(idle_fuel_waste(20, 60))
+</pre>
+    </div>
+
+    <div class="card">
+        <span class="tag">블록체인</span>
+        <h2>5. P2P 유휴 전력 거래 플랫폼 프로토타입</h2>
+        <p>개인 간 남는 전력을 거래할 수 있는 투명한 트랜잭션 시스템을 시뮬레이션합니다.</p>
+<pre>
+class P2PEnergy:
+    def transfer(self, seller, buyer, kwh):
+        return f"[거래완료] {seller} -> {buyer}: {kwh}kWh 이전"
+
+market = P2PEnergy()
+print(market.transfer("태양광가구A", "일반가구B", 10))
+</pre>
+    </div>
+
+    <div class="card">
+        <span class="tag">안전/ESS</span>
+        <h2>6. 다중 센서 융합 기반 ESS(에너지저장장치) 화재 예방</h2>
+        <p>온도, 가스, 전압의 상관관계를 분석하여 열 폭주를 조기에 감지합니다.</p>
+<pre>
+def fire_risk_level(temp, gas):
+    risk_score = (temp * 0.7) + (gas * 0.3)
+    return "심각" if risk_score > 60 else "안전"
+
+print(f"위험도: {fire_risk_level(75, 20)}")
+</pre>
+    </div>
+
+    <div class="card">
+        <span class="tag">자원 순환</span>
+        <h2>7. 컴퓨터 비전 활용 재활용 쓰레기 자동 분류 시스템</h2>
+        <p>이미지 인식을 통해 재질별(캔, 페트, 종이) 자동 분류 성공률을 높입니다.</p>
+<pre>
+def classify_ai(image_label):
+    labels = {"PET": "플라스틱", "CAN": "금속", "PAPER": "종이"}
+    return labels.get(image_label, "분류 불가")
+
+print(f"인식 결과: {classify_ai('PET')}")
+</pre>
+    </div>
+
+    <div class="card">
+        <span class="tag">빅데이터</span>
+        <h2>8. 공공데이터 기반 전기차 충전소 최적 입지 선정</h2>
+        <p>지리 정보와 차량 등록 현황 데이터를 결합하여 충전 인프라 효율성을 분석합니다.</p>
+    </div>
+
+    <div class="card">
+        <span class="tag">스마트 그리드</span>
+        <h2>9. 가전제품 우선순위 기반 피크 전력 부하 분산</h2>
+        <p>전력 사용량이 몰리는 시간대에 우선순위가 낮은 기기를 자동 제어하여 블랙아웃을 방지합니다.</p>
+    </div>
+
+    <div class="card">
+        <span class="tag">열 에너지</span>
+        <h2>10. 산업 폐열 회수 시스템의 유량 최적화 알고리즘</h2>
+        <p>버려지는 열을 다시 쓸 때 유체의 속도를 조절하여 열교환 효율을 극대화합니다.</p>
+    </div>
+
+    <footer>
+        <p>© 2026 과학전람회 준비 위원회 - IT & 에너지 융합 가이드</p>
+    </footer>
+
+</body>
+</html>
